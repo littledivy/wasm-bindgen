@@ -5,6 +5,12 @@
 
 ### Added
 
+* Added `--experimental-pre-init <export>`, which runs the named export once
+  at build time and writes the memory and mutable globals it leaves back into
+  the module, so its work is already done when the module loads. The export
+  runs first in the start function, with JS imports trapping, so it behaves
+  the same without the snapshot.
+
 * Added `wasm_bindgen::ExportedClass`, which every exported struct
   implements: its `js_class()` returns the JS class the struct is exported
   as, so Rust can pass the class to JS or change it, such as its prototype
